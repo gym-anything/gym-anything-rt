@@ -332,8 +332,8 @@ const Q = {
   },
   results: {
     icon: '📊', color: '#22d3ee', q: 'What are the results?',
-    tease: 'The best model solves 9% live. A human, 45%.',
-    answer: `On the 100 real-time minigames at the highest difficulty, the strongest model, <b>GPT-6 Astra (xHigh)</b>, solves only <b>9%</b>. The same model solves <b>66%</b> of the non-real-time counterparts, which pose the same tasks without the need to act in time. One of the authors, seeing each minigame for the first time, solved <b>45%</b> of 20 sampled tasks.`,
+    tease: 'The best agent solves 18% live. A human, 45%.',
+    answer: `On the 100 real-time minigames at the highest difficulty, the strongest agent, <b>Skydive</b>, OpenAI's computer-use agent in ChatGPT for Mac, solves <b>18%</b>. The strongest model run through the paper's harness, <b>GPT-6 Astra (xHigh)</b>, solves only <b>9%</b>. The same model solves <b>66%</b> of the non-real-time counterparts, which pose the same tasks without the need to act in time. One of the authors, seeing each minigame for the first time, solved <b>45%</b> of 20 sampled tasks.`,
     visual: 'results', next: ['doomed', 'fail', 'examples'],
   },
   fail: {
@@ -655,7 +655,7 @@ const VISUALS = {
       </div>
       <div class="row three" style="margin-top:1rem">
         <div class="tile" ${delay(3)}><div class="k">Minigames</div><div class="big" style="color:var(--accent)">100</div><p>2,000 configurations in total</p></div>
-        <div class="tile" ${delay(4)}><div class="k">Best model, live</div><div class="big" style="color:var(--red)">9%</div><p>GPT-6 Astra (xHigh)</p></div>
+        <div class="tile" ${delay(4)}><div class="k">GPT-6 Astra, live</div><div class="big" style="color:var(--red)">9%</div><p>xHigh reasoning, clock running while it thinks</p></div>
         <div class="tile" ${delay(5)}><div class="k">Same model, paused</div><div class="big" style="color:var(--green)">75%</div><p>Same tasks, clock frozen while it thinks</p></div>
       </div>`));
   },
@@ -867,7 +867,7 @@ const VISUALS = {
 
   results(root) {
     const rows = [
-      ['Human', 45, null, 'human'], ['GPT-6 Astra (xHigh)', 9, 66], ['GPT-6 Astra (Low)', 8, 58], ['Claude Opus 5.5 (xHigh)', 5, 57],
+      ['Human', 45, null, 'human'], ['Skydive', 18, null], ['GPT-6 Astra (xHigh)', 9, 66], ['GPT-6 Astra (Low)', 8, 58], ['Claude Opus 5.5 (xHigh)', 5, 57],
       ['GPT-6 Luna (xHigh)', 1, 17], ['Qwen3.8-27B', 1, 2], ['Qwen3.5-9B', 0, 1],
     ];
     root.append(h(`
@@ -879,7 +879,7 @@ const VISUALS = {
           ${nrt == null ? '' : `<div class="bar-fill nrt" data-w="${nrt}" style="transition-delay:${0.3 + i * 0.08}s">${nrt}%</div>`}
         </div></div>`).join('')}
       </div>
-      <p class="readout" style="margin-top:1rem">Difficulty 5, full interaction, live setting. Human: one of the authors on 20 sampled real-time tasks, first try.</p>`));
+      <p class="readout" style="margin-top:1rem">Difficulty 5, full interaction, live setting. Human: one of the authors on 20 sampled real-time tasks, first try. Skydive: OpenAI's computer-use agent in ChatGPT for Mac, in a macOS virtual machine, with a 10-minute limit per attempt and no non-real-time run.</p>`));
     requestAnimationFrame(() => setTimeout(() => root.querySelectorAll('.bar-fill').forEach(b => { b.style.width = `${Math.max(Number(b.dataset.w), 3)}%`; }), 50));
   },
 
