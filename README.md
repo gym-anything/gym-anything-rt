@@ -14,6 +14,7 @@ The evaluation stack controls the clock of each minigame, so the same configurat
 
 | | Real-time | Non-real-time counterpart |
 |---|---:|---:|
+| Skydive | 18.0% | – |
 | GPT-6 Astra (xHigh) | 9.0% | 66.0% |
 | GPT-6 Astra (Low) | 8.0% | 58.0% |
 | Claude Opus 5.5 (xHigh) | 5.0% | 57.0% |
@@ -21,7 +22,7 @@ The evaluation stack controls the clock of each minigame, so the same configurat
 | Qwen3.8-27B | 1.0% | 2.0% |
 | Qwen3.5-9B | 0.0% | 1.0% |
 
-Pass rates at difficulty 5 with full interaction, in the live setting. Astra (xHigh) rises to 75.0% on the real-time minigames when the environment is paused. A human author solved 9 of 20 randomly sampled real-time minigames, or 45.0%.
+Pass rates at difficulty 5 with full interaction, in the live setting. Astra (xHigh) rises to 75.0% on the real-time minigames when the environment is paused. A human author solved 9 of 20 randomly sampled real-time minigames, or 45.0%. Skydive is OpenAI's computer-use agent in ChatGPT for Mac. It ran in a macOS virtual machine with Firefox, with a prompt that asks it to keep retrying and a 10-minute limit per attempt, and was not run on the non-real-time counterparts.
 
 ## Quickstart
 
