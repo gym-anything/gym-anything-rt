@@ -140,28 +140,16 @@ verify_puzzle_window() {
 }
 
 # Serialize the discovery and launch path. Two concurrent hook invocations must
-# not both miss the window and start Firefox with the same profile.
-lock_dir="$STATE_DIR/browser-launch.lock"
+# not both miss the window and start Firefox with the same profile. The kernel
+# holds this flock until the script exits, so a crashed holder leaves no stale
+# lock. A mkdir lock is not enough: uutils mkdir before 0.11.0, the mkdir of
+# Ubuntu 26.04, lets two racing processes both create the same directory.
+exec 9>"$STATE_DIR/browser-launch.flock"
 lock_acquired=0
-release_launch_lock() {
-  if [ "$lock_acquired" = "1" ]; then
-    rm -f "$lock_dir/owner"
-    rmdir "$lock_dir" 2>/dev/null || true
-  fi
-}
-trap release_launch_lock EXIT
-
 for _ in $(seq 1 "$LOCK_ATTEMPTS"); do
-  if mkdir "$lock_dir" 2>/dev/null; then
+  if flock -n 9; then
     lock_acquired=1
-    printf '%s\n' "$$" > "$lock_dir/owner"
     break
-  fi
-  owner_pid="$(cat "$lock_dir/owner" 2>/dev/null || true)"
-  if [[ "$owner_pid" =~ ^[0-9]+$ ]] && ! kill -0 "$owner_pid" 2>/dev/null; then
-    rm -f "$lock_dir/owner"
-    rmdir "$lock_dir" 2>/dev/null || true
-    continue
   fi
   sleep "$LOCK_POLL_SECONDS"
 done
@@ -181,9 +169,9 @@ fi
 
 echo "Launching puzzle browser as $launch_as_user via $browser_cmd -> $URL" >> /tmp/gym_anything_rt_browser.log
 if [ "$launch_as_user" = "root" ]; then
-  nohup bash -lc "$launch" >> /tmp/gym_anything_rt_browser.log 2>&1 &
+  nohup bash -lc "$launch" >> /tmp/gym_anything_rt_browser.log 2>&1 9>&- &
 else
-  nohup sudo -u "$launch_as_user" bash -lc "$launch" >> /tmp/gym_anything_rt_browser.log 2>&1 &
+  nohup sudo -u "$launch_as_user" bash -lc "$launch" >> /tmp/gym_anything_rt_browser.log 2>&1 9>&- &
 fi
 
 for _ in $(seq 1 "$WINDOW_ATTEMPTS"); do
